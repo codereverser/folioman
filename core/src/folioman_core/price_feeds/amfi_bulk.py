@@ -4,20 +4,28 @@ AMFI publishes the whole market's current NAV as a single ``;``-delimited text
 file, refreshed each business day. One GET replaces a per-scheme ``/latest`` call
 in the daily refresh — the difference between one request and thousands.
 
-Format (one header line, bare AMC/scheme-type names as section headers between
-blocks, then data rows)::
+Both that file and the NAV history report have one header line, then bare
+AMC/scheme-type names as section headers between blocks of data rows (header
+wrapped here)::
 
-    Scheme Code;ISIN Div Payout/ ISIN Growth;ISIN Div Reinvestment;Scheme Name;Net Asset Value;Date
-    120503;INF209K01157;INF209K01165;Aditya Birla ...;123.4567;01-Jul-2026
+    Scheme Code;ISIN Div Payout/ ISIN Growth;ISIN Div Reinvestment;Scheme Name;
+        Plan;Option;Net Asset Value;Date
+    135762;INF846K01WO1;-;Axis Children's Fund;Direct Plan;Growth Option;28.9693;28-Oct-2026
 
-Non-data lines (the header, blanks, bare section names) have fewer than five
-``;`` and are skipped. A row whose NAV is non-numeric ("N.A.") is skipped.
+Columns are located by header name, never by position: AMFI has inserted columns
+before (``Plan;Option``), which silently shifted every positional read. A header
+missing a required column raises :class:`NAVFetchError`, so a future layout change
+surfaces as a warning instead of an empty map. Section names, blank lines and rows
+whose NAV is non-numeric ("N.A.") are skipped.
 """
 
 from __future__ import annotations
 
+import csv
+import io
 import time
 from collections import defaultdict
+from collections.abc import Iterator
 from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
 
@@ -74,21 +82,18 @@ def fetch_all_latest(*, client: httpx.Client | None = None) -> dict[str, NAVPoin
 
 
 def parse_navall(text: str) -> dict[str, NAVPoint]:
-    """Parse NAVAll.txt into ``{amfi_code | isin: NAVPoint}``."""
+    """Parse NAVAll.txt into ``{amfi_code | isin: NAVPoint}``.
+
+    Raises :class:`NAVFetchError` when nothing parses: the file always lists the
+    whole market, so an empty result means the feed is broken, not quiet.
+    """
     out: dict[str, NAVPoint] = {}
-    for line in text.splitlines():
-        if line.count(";") < 5:  # header, blank, or a bare AMC/scheme-type name
-            continue
-        code, isin_a, isin_b, _name, raw_nav, raw_date = line.split(";")[:6]
-        try:
-            nav = Decimal(raw_nav.strip())
-            when = datetime.strptime(raw_date.strip(), "%d-%b-%Y").date()
-        except (ValueError, InvalidOperation):
-            continue
-        point = NAVPoint(date=when, nav=nav)
-        for key in (code.strip(), isin_a.strip(), isin_b.strip()):
-            if key and key != "-":
-                out.setdefault(key, point)
+    for keys, point in _iter_rows(text):
+        for key in keys:
+            out.setdefault(key, point)
+    if not out:
+        msg = "amfi NAVAll.txt: no NAV rows parsed"
+        raise NAVFetchError(msg)
     return out
 
 
@@ -108,26 +113,49 @@ def fetch_range(
 def parse_nav_history(text: str) -> dict[str, list[NAVPoint]]:
     """Parse the NAV history report into ``{amfi_code | isin: [NAVPoint, ...]}``.
 
-    Columns differ from NAVAll.txt (name comes second, ISINs third/fourth):
-    ``Scheme Code;Scheme Name;ISIN Div Payout/Growth;ISIN Div Reinvestment;NAV;
-    Repurchase;Sale;Date``. Points accumulate per key across the requested dates.
+    Points accumulate per key across the requested dates. A report with no rows
+    (a range of market holidays) is an empty map, not an error.
     """
     out: dict[str, list[NAVPoint]] = defaultdict(list)
-    for line in text.splitlines():
-        if line.count(";") < 7:  # header, blank, or a bare AMC/scheme-type name
+    for keys, point in _iter_rows(text):
+        for key in keys:
+            out[key].append(point)
+    return dict(out)
+
+
+def _header_key(name: str) -> str:
+    # The two files spell the same column differently ("ISIN Div Payout/ ISIN
+    # Growth" vs "ISIN Div Payout/ISIN Growth"), so compare without whitespace.
+    return "".join(name.split()).lower()
+
+
+def _iter_rows(text: str) -> Iterator[tuple[list[str], NAVPoint]]:
+    """Yield ``(keys, point)`` per data row; keys are the AMFI code and each ISIN."""
+    # QUOTE_NONE: scheme names carry apostrophes and never quote a field.
+    reader = csv.DictReader(
+        io.StringIO(text.lstrip("\ufeff \t\r\n")), delimiter=";", quoting=csv.QUOTE_NONE
+    )
+    header = reader.fieldnames or []
+    by_key = {_header_key(name): name for name in header}
+    isin_cols = [name for name in header if "isin" in _header_key(name)]
+    required = ("schemecode", "netassetvalue", "date")
+    if not isin_cols or any(key not in by_key for key in required):
+        msg = f"amfi: unrecognised file layout, header {header!r}"
+        raise NAVFetchError(msg)
+    code_col, nav_col, date_col = (by_key[key] for key in required)
+
+    for row in reader:
+        raw_nav, raw_date = row.get(nav_col), row.get(date_col)
+        if raw_nav is None or raw_date is None:  # a bare AMC/scheme-type name
             continue
-        parts = line.split(";")
-        code, _name, isin_a, isin_b, raw_nav, _repurchase, _sale, raw_date = parts[:8]
         try:
             nav = Decimal(raw_nav.strip())
             when = datetime.strptime(raw_date.strip(), "%d-%b-%Y").date()
         except (ValueError, InvalidOperation):
             continue
-        point = NAVPoint(date=when, nav=nav)
-        for key in (code.strip(), isin_a.strip(), isin_b.strip()):
-            if key and key != "-":
-                out[key].append(point)
-    return dict(out)
+        ids = (row.get(code_col), *(row.get(col) for col in isin_cols))
+        keys = [key.strip() for key in ids if key and key.strip() not in ("", "-")]
+        yield keys, NAVPoint(date=when, nav=nav)
 
 
 def _fetch_text(
