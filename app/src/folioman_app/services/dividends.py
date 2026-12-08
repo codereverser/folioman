@@ -241,11 +241,10 @@ def build_equity_dividend_detail(
                 else:
                     row["amount_inr"] = units * event.dividend_per_share
                     row["kind"] = "computed"
-        elif not has_ledger:
-            if event.ex_date > as_of and current_units > _ZERO:
-                row["units"] = current_units
-                row["amount_inr"] = current_units * event.dividend_per_share
-                row["kind"] = "estimate"
+        elif not has_ledger and event.ex_date > as_of and current_units > _ZERO:
+            row["units"] = current_units
+            row["amount_inr"] = current_units * event.dividend_per_share
+            row["kind"] = "estimate"
         rows.append(row)
 
     received = sum(
