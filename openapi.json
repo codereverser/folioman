@@ -22,7 +22,6 @@
             "type": "string"
           },
           "value_inr": {
-            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
             "title": "Value Inr",
             "type": "string"
           }
@@ -118,7 +117,6 @@
             "type": "string"
           },
           "value_inr": {
-            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
             "title": "Value Inr",
             "type": "string"
           }
@@ -139,12 +137,10 @@
             "type": "string"
           },
           "cost": {
-            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
             "title": "Cost",
             "type": "string"
           },
           "gain": {
-            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
             "title": "Gain",
             "type": "string"
           },
@@ -162,7 +158,6 @@
             "type": "string"
           },
           "sale_value": {
-            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
             "title": "Sale Value",
             "type": "string"
           },
@@ -187,7 +182,6 @@
             "type": "string"
           },
           "units": {
-            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
             "title": "Units",
             "type": "string"
           }
@@ -215,12 +209,10 @@
             "type": "string"
           },
           "ltcg": {
-            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
             "title": "Ltcg",
             "type": "string"
           },
           "stcg": {
-            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
             "title": "Stcg",
             "type": "string"
           }
@@ -246,7 +238,6 @@
             "type": "string"
           },
           "ltcg_total": {
-            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
             "title": "Ltcg Total",
             "type": "string"
           },
@@ -258,7 +249,6 @@
             "type": "array"
           },
           "stcg_total": {
-            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
             "title": "Stcg Total",
             "type": "string"
           }
@@ -415,7 +405,6 @@
           "amount_inr": {
             "anyOf": [
               {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
                 "type": "string"
               },
               {
@@ -425,7 +414,6 @@
             "title": "Amount Inr"
           },
           "dividend_per_share": {
-            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
             "title": "Dividend Per Share",
             "type": "string"
           },
@@ -457,7 +445,6 @@
           "units": {
             "anyOf": [
               {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
                 "type": "string"
               },
               {
@@ -493,7 +480,6 @@
           "day_change_inr": {
             "anyOf": [
               {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
                 "type": "string"
               },
               {
@@ -566,7 +552,6 @@
             "type": "array"
           },
           "total_inr": {
-            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
             "title": "Total Inr",
             "type": "string"
           },
@@ -689,14 +674,12 @@
             "type": "string"
           },
           "units": {
-            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
             "title": "Units",
             "type": "string"
           },
           "value_inr": {
             "anyOf": [
               {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
                 "type": "string"
               },
               {
@@ -815,7 +798,6 @@
           "day_change_inr": {
             "anyOf": [
               {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
                 "type": "string"
               },
               {
@@ -838,7 +820,6 @@
           "invested_inr": {
             "anyOf": [
               {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
                 "type": "string"
               },
               {
@@ -850,7 +831,6 @@
           "latest_nav": {
             "anyOf": [
               {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
                 "type": "string"
               },
               {
@@ -888,14 +868,12 @@
             "type": "string"
           },
           "units": {
-            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
             "title": "Units",
             "type": "string"
           },
           "value_inr": {
             "anyOf": [
               {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
                 "type": "string"
               },
               {
@@ -1181,7 +1159,6 @@
         "description": "One FY's income totals for the year-over-year stacked bar chart.",
         "properties": {
           "dividends": {
-            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
             "title": "Dividends",
             "type": "string"
           },
@@ -1190,7 +1167,6 @@
             "type": "string"
           },
           "interest": {
-            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
             "title": "Interest",
             "type": "string"
           }
@@ -1207,7 +1183,6 @@
         "description": "Income for one kind (dividend / interest), with its own subtotal + basis.",
         "properties": {
           "accrued_total": {
-            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
             "title": "Accrued Total",
             "type": "string"
           },
@@ -1220,7 +1195,6 @@
             "type": "string"
           },
           "received_total": {
-            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
             "title": "Received Total",
             "type": "string"
           },
@@ -1245,7 +1219,6 @@
         "description": "A 234C dividend period total (ITR Schedule OS quarterly breakup).",
         "properties": {
           "amount": {
-            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
             "title": "Amount",
             "type": "string"
           },
@@ -1265,7 +1238,6 @@
         "description": "Recurring income for one FY, grouped by kind \u2014 a read to review, not a\nfiling. Dividends now; interest arrives with multi-asset support.",
         "properties": {
           "accrued_total": {
-            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
             "title": "Accrued Total",
             "type": "string"
           },
@@ -1293,7 +1265,6 @@
             "type": "array"
           },
           "received_total": {
-            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
             "title": "Received Total",
             "type": "string"
           }
@@ -1310,7 +1281,6 @@
         "description": "One security's recurring income for the FY (ITR Schedule OS shape).\n\nCarries both bases so the UI can flip accrued/received without a refetch \u2014\nfor dividends the two are equal (received basis).",
         "properties": {
           "accrued": {
-            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
             "title": "Accrued",
             "type": "string"
           },
@@ -1327,7 +1297,6 @@
             "type": "string"
           },
           "received": {
-            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
             "title": "Received",
             "type": "string"
           },
@@ -1421,7 +1390,6 @@
           "units_from_holdings": {
             "anyOf": [
               {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
                 "type": "string"
               },
               {
@@ -1433,7 +1401,6 @@
           "units_from_transactions": {
             "anyOf": [
               {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
                 "type": "string"
               },
               {
@@ -1687,7 +1654,6 @@
             "type": "integer"
           },
           "total_inr": {
-            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
             "title": "Total Inr",
             "type": "string"
           },
@@ -1742,7 +1708,6 @@
           "day_change_inr": {
             "anyOf": [
               {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
                 "type": "string"
               },
               {
@@ -1835,7 +1800,6 @@
             "type": "array"
           },
           "total_inr": {
-            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
             "title": "Total Inr",
             "type": "string"
           },
@@ -1979,7 +1943,6 @@
                 "type": "number"
               },
               {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
                 "type": "string"
               },
               {
@@ -1994,7 +1957,6 @@
                 "type": "number"
               },
               {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
                 "type": "string"
               },
               {
@@ -2009,7 +1971,6 @@
                 "type": "number"
               },
               {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
                 "type": "string"
               },
               {
@@ -2024,7 +1985,6 @@
                 "type": "number"
               },
               {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
                 "type": "string"
               },
               {
@@ -2090,7 +2050,6 @@
             "type": "string"
           },
           "nav": {
-            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
             "title": "Nav",
             "type": "string"
           }
@@ -2195,7 +2154,6 @@
                 "type": "number"
               },
               {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
                 "type": "string"
               },
               {
@@ -2210,7 +2168,6 @@
                 "type": "number"
               },
               {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
                 "type": "string"
               }
             ],
@@ -2282,7 +2239,6 @@
                 "type": "number"
               },
               {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
                 "type": "string"
               },
               {
@@ -2297,7 +2253,6 @@
                 "type": "number"
               },
               {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
                 "type": "string"
               },
               {
@@ -2503,7 +2458,6 @@
             "type": "integer"
           },
           "total_inr": {
-            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
             "title": "Total Inr",
             "type": "string"
           }
@@ -2628,7 +2582,6 @@
           "units_added": {
             "anyOf": [
               {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
                 "type": "string"
               },
               {
@@ -2638,7 +2591,6 @@
             "title": "Units Added"
           },
           "units_after": {
-            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
             "title": "Units After",
             "type": "string"
           }
@@ -2670,7 +2622,6 @@
           "day_change_inr": {
             "anyOf": [
               {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
                 "type": "string"
               },
               {
@@ -2711,7 +2662,6 @@
           "dividends_received_inr": {
             "anyOf": [
               {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
                 "type": "string"
               },
               {
@@ -2741,7 +2691,6 @@
           "invested_inr": {
             "anyOf": [
               {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
                 "type": "string"
               },
               {
@@ -2753,7 +2702,6 @@
           "latest_nav": {
             "anyOf": [
               {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
                 "type": "string"
               },
               {
@@ -2820,14 +2768,12 @@
             "type": "array"
           },
           "units": {
-            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
             "title": "Units",
             "type": "string"
           },
           "value_inr": {
             "anyOf": [
               {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
                 "type": "string"
               },
               {
@@ -3085,7 +3031,6 @@
                 "type": "number"
               },
               {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
                 "type": "string"
               },
               {
@@ -3105,7 +3050,6 @@
                 "type": "number"
               },
               {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
                 "type": "string"
               }
             ],
@@ -3133,7 +3077,6 @@
                 "type": "number"
               },
               {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
                 "type": "string"
               }
             ],
@@ -3164,7 +3107,6 @@
                 "type": "number"
               },
               {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
                 "type": "string"
               }
             ],
@@ -3185,7 +3127,6 @@
                 "type": "number"
               },
               {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
                 "type": "string"
               }
             ],
@@ -3207,7 +3148,6 @@
                 "type": "number"
               },
               {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
                 "type": "string"
               }
             ],
@@ -3231,7 +3171,6 @@
           "amount": {
             "anyOf": [
               {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
                 "type": "string"
               },
               {
@@ -3243,7 +3182,6 @@
           "balance": {
             "anyOf": [
               {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
                 "type": "string"
               },
               {
@@ -3253,7 +3191,6 @@
             "title": "Balance"
           },
           "brokerage": {
-            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
             "title": "Brokerage",
             "type": "string"
           },
@@ -3272,7 +3209,6 @@
             "type": "string"
           },
           "fees": {
-            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
             "title": "Fees",
             "type": "string"
           },
@@ -3300,7 +3236,6 @@
             "type": "string"
           },
           "nav_or_price": {
-            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
             "title": "Nav Or Price",
             "type": "string"
           },
@@ -3313,7 +3248,6 @@
             "type": "string"
           },
           "stamp_duty": {
-            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
             "title": "Stamp Duty",
             "type": "string"
           },
@@ -3322,7 +3256,6 @@
             "type": "string"
           },
           "units": {
-            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
             "title": "Units",
             "type": "string"
           },
@@ -3587,7 +3520,6 @@
             "type": "string"
           },
           "invested_inr": {
-            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
             "title": "Invested Inr",
             "type": "string"
           },
@@ -3596,7 +3528,6 @@
             "type": "boolean"
           },
           "value_inr": {
-            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
             "title": "Value Inr",
             "type": "string"
           }
