@@ -8,9 +8,10 @@ allowBuilds:
 # Force patched deps past transitive DoS advisories (quadratic blowups in js-yaml
 # merge-key and !!omap resolution). openapi-typescript's @redocly/openapi-core pins
 # js-yaml at 4.1.1 exactly, so the only way up is an override; 4.3.x is
-# API-compatible. Drop this once redocly bumps it.
-# sharp <0.35 bundles a libvips with several image-parsing CVEs; the PWA icon
+# API-compatible (4.3.2+ also bounds merge-key CPU use). Drop this once redocly
+# bumps it.
+# sharp <0.35.5 bundles a libvips with image-parsing CVEs; the PWA icon
 # generator pins ^0.33.5, so override until @vite-pwa/assets-generator moves up.
 overrides:
-  js-yaml: 4.3.1
-  sharp: ^0.35.0
+  js-yaml: 4.3.3
+  sharp: ^0.35.5
