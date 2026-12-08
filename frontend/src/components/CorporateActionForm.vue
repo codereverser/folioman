@@ -112,8 +112,8 @@ function submit(): void {
     <p v-else-if="row" class="dialog-copy">
       <strong>{{ row.name }}</strong> — your trades net to
       <strong>{{ formatUnits(row.unitsFromTransactions) }}</strong> units, but the demat statement
-      shows <strong>{{ formatUnits(row.unitsFromHoldings) }}</strong
-      >. Record the corporate action that explains the gap; we re-run the ledger and reconcile.
+      shows <strong>{{ formatUnits(row.unitsFromHoldings) }}</strong>. Record the corporate action
+      that explains the gap; we re-run the ledger and reconcile.
     </p>
 
     <div class="dialog-form">

@@ -271,9 +271,8 @@ async function exportTransactions(): Promise<void> {
         <div class="setting-text">
           <h2><i class="pi pi-download" /> Export</h2>
           <p v-if="investorName">
-            Download <strong>{{ investorName }}</strong
-            >'s data as CSV. (Capital-gains &amp; Schedule 112A exports live on the Capital Gains
-            screen.)
+            Download <strong>{{ investorName }}</strong>'s data as CSV. (Capital-gains &amp;
+            Schedule 112A exports live on the Capital Gains screen.)
           </p>
           <p v-else class="hint">Pick an investor from the switcher to export their data.</p>
         </div>

@@ -541,8 +541,8 @@ watch(investorId, () => {
         <h2 class="step-title">Preview</h2>
         <p v-if="account.folioNumber" class="muted small">
           Importing <strong>{{ rowCount }}</strong> rows into demat
-          <code>{{ account.folioNumber }}</code
-          ><template v-if="account.broker"> · {{ account.broker }}</template
+          <code>{{ account.folioNumber }}</code><template v-if="account.broker">
+            · {{ account.broker }}</template
           >.
         </p>
         <DataTable :value="previewRows" size="small" class="preview">
